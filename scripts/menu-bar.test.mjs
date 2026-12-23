@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -21,4 +22,11 @@ test("the hamburger toggle lives in the header and points at the menu state", ()
   const header = renderToStaticMarkup(createElement(EditorialSiteHeader, { brand: "Notes", leading: createElement(EditorialMenuToggle, {}) }));
   assert.match(header, /<div class="editorial-nav-brand"><label class="editorial-menu-toggle"/);
   assert.ok(header.indexOf("editorial-menu-toggle") < header.indexOf("editorial-wordmark"));  // 버튼은 로고 왼쪽
+});
+
+test("the hidden menu checkbox stays in the viewport so focusing it never scrolls the page", () => {
+  const css = readFileSync(new URL("../editorial.css", import.meta.url), "utf8");
+  const rule = css.match(/^\.editorial-menu-check \{([^}]*)\}/m)?.[1] ?? "";
+  assert.match(rule, /position: fixed;/);
+  assert.match(rule, /top: 0;/);
 });

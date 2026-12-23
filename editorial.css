@@ -213,7 +213,8 @@ html { font-size: var(--editorial-root-font-size); }
 /* 메뉴: 헤더 아래 본문 왼쪽 칸에서 밀고 들어온다. 헤더는 위 전폭, 본문은 [메뉴 | 콘텐츠·사이드바·푸터] 두 칸이다.
    햄버거 버튼은 헤더 안(EditorialMenuToggle)에 있고, 숨은 체크박스의 상태로 메뉴 칸 폭을 정한다(스크립트 없음). */
 .editorial-nav-brand { display: flex; align-items: center; gap: var(--editorial-ref-space-4, 16px); }
-.editorial-menu-check { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+/* fixed: 토글을 누르면 이 체크박스가 포커스를 받는다. 페이지 맨 위에 두면(absolute) 브라우저가 그쪽으로 스크롤한다. */
+.editorial-menu-check { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .editorial-menu-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 999px; cursor: pointer; color: inherit; background: transparent; }
 .editorial-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .editorial-menu-toggle__icon { position: relative; display: inline-block; width: 18px; height: 12px; }
