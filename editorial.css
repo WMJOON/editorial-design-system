@@ -374,6 +374,11 @@ html { font-size: var(--editorial-root-font-size); }
 .editorial-content a { color: var(--editorial-link); text-decoration: underline; text-underline-offset: 3px; }
 .editorial-content ul,.editorial-content ol { margin: 0 0 var(--editorial-ref-space-7); padding-left: var(--editorial-ref-space-5); }
 .editorial-content li { margin: var(--editorial-ref-space-1) 0; }
+.editorial-content li:has(> p) { margin: 0 0 var(--editorial-ref-space-3); }
+.editorial-content li:has(> p):last-child { margin-bottom: 0; }
+.editorial-content li > p { margin: 0; }
+.editorial-content li > :is(ul, ol) { margin: 0; }
+.editorial-content li > :is(p, ul, ol) + :is(p, ul, ol) { margin-top: var(--editorial-ref-space-2); }
 .editorial-content input[type="checkbox"] { margin-right: var(--editorial-ref-space-2); accent-color: var(--editorial-accent); }
 .editorial-content .katex-display { overflow-x: auto; overflow-y: hidden; margin: 0 0 var(--editorial-ref-space-6); padding: var(--editorial-ref-space-1) 0; }
 .editorial-content .katex-display > .katex { min-width: max-content; }
