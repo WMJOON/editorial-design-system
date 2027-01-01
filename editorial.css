@@ -383,7 +383,10 @@ html { font-size: var(--editorial-root-font-size); }
 .editorial-content .katex-display { overflow-x: auto; overflow-y: hidden; margin: 0 0 var(--editorial-ref-space-6); padding: var(--editorial-ref-space-1) 0; }
 .editorial-content .katex-display > .katex { min-width: max-content; }
 .editorial-table-scroll { width: 100%; overflow-x: auto; margin: 0 0 var(--editorial-ref-space-7); overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
-.editorial-table-scroll table { width: max-content; min-width: 100%; border-collapse: collapse; font-size: var(--editorial-type-small-size); }
+.editorial-table-scroll table { width: 100%; border-collapse: collapse; font-size: var(--editorial-type-small-size); }
+/* Cells wrap at word boundaries and keep their minimum width, so a table scrolls only when its columns do not fit. Links and code may break anywhere. */
+.editorial-table-scroll :is(th, td) { word-break: keep-all; overflow-wrap: break-word; }
+.editorial-table-scroll :is(th, td) :is(a, code) { overflow-wrap: anywhere; }
 .editorial-content th,.editorial-content td { min-width: 130px; padding: var(--editorial-ref-space-2) var(--editorial-ref-space-3); border: 1px solid var(--editorial-line); text-align: left; vertical-align: top; }
 .editorial-content th { background: var(--editorial-soft); }
 .editorial-content blockquote { margin: var(--editorial-ref-space-7) 0; padding-left: var(--editorial-ref-space-5); border-left: 3px solid var(--editorial-accent); color: var(--editorial-muted); }
