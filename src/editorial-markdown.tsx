@@ -7,6 +7,12 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import { MermaidDiagram } from "./mermaid-diagram.js";
 import { EditorialWordWrap } from "./editorial-word-wrap.js";
+import { EditorialDiagram } from "./editorial-diagram.js";
+import { diagramFence, parseDiagram } from "./diagram-grammar.js";
+
+type HastNode = { type: string; value?: string; children?: HastNode[] };
+/** Highlighting can split a block into spans, so the source is collected from every text node. */
+const textOf = (node: HastNode): string => node.type === "text" ? node.value ?? "" : (node.children ?? []).map(textOf).join("");
 
 export function EditorialMarkdown({ content, className = "" }: { content: string; className?: string }) {
   return <div className={`editorial-content ${className}`.trim()}>
@@ -14,7 +20,7 @@ export function EditorialMarkdown({ content, className = "" }: { content: string
       remarkPlugins={[[remarkGfm, { singleTilde: false }], remarkMath]}
       rehypePlugins={[
         [rehypeKatex, { strict: "ignore" }],
-        [rehypeHighlight, { detect: false, plainText: ["mermaid"] }],
+        [rehypeHighlight, { detect: false, plainText: ["mermaid", "diagram"] }],
       ]}
       components={{
         del({ children }) { return <span>{children}</span>; },
@@ -32,6 +38,15 @@ export function EditorialMarkdown({ content, className = "" }: { content: string
           if (code?.type === "element" && Array.isArray(code.properties?.className) && code.properties.className.includes("language-mermaid")) {
             const source = code.children[0];
             return <MermaidDiagram chart={String(source?.type === "text" ? source.value : "")} />;
+          }
+          if (code?.type === "element") {
+            const classes = Array.isArray(code.properties?.className) ? code.properties.className.map(String) : [];
+            const language = classes.find((name) => name.startsWith("language-"))?.slice("language-".length);
+            const meta = (code.data as { meta?: string } | undefined)?.meta;
+            const body = textOf(code);
+            const variant = diagramFence(language, meta, body);
+            const diagram = variant && parseDiagram(variant, body);
+            if (diagram) return <EditorialDiagram diagram={diagram} />;
           }
           return <pre {...props}>{children}</pre>;
         },

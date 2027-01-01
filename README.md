@@ -51,13 +51,34 @@ import { EditorialMarkdown } from "@wmjoon/editorial-design-system";
 
 ### Organisms
 
-- `EditorialMarkdown`: GFM, literal single tildes, tables, KaTeX, and Mermaid.
+- `EditorialMarkdown`: GFM, literal single tildes, tables, KaTeX, Mermaid, and diagrams.
 - `EditorialArticle`: page-title header and rendered body.
 - `EditorialArticleHeader`: metadata, page title, subtitle, and tags.
 - `EditorialSiteIntro`, `EditorialTopicBar`, `EditorialTopicIndex`, and `EditorialSiteFooter`: the shared fluid site shell for landing and index pages.
 - `EditorialCollection`: shared list/card content collection for feeds, archives, and topic pages.
 
 `EditorialMarkdown` standardizes typography, dark mode, and a fixed 720px reading measure. The components are intentionally editorial primitives; product-specific dashboard UI remains in each consuming app.
+
+## Diagrams
+
+`steps`, `compare`, `timeline`, and `bar` fences become interactive figures. The line grammar follows [report-design](https://github.com/WMJOON/report-design) (MIT), whose diagrams are styled after [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design). No code is copied from either.
+
+````markdown
+```diagram bar
+# diagram bar
+unit: %
+- 커밋 | 240
+#> 커밋은 코드 변경 기록이다.
+- 실제 릴리스 | 30 *
+```
+````
+
+- Bars share one name column, track and value column; `#>` notes sit below the figure and follow the picked row. The timeline has a clickable horizontal axis on wide screens (to scale when every date parses in order, evenly spaced with a note otherwise, dropped when labels would collide) and a vertical one on narrow screens. In compare, row and column headings highlight on press.
+- `# diagram <variant>` as the first line keeps the diagram alive when a pipeline rewrites the fence to `plain text` (Notion does). report-design skips `#` lines.
+- `#> text` is a web-only supplement for the item above it (`steps`, `timeline`, `bar`). It is open on the server, in print, and without scripts. Keep conclusions in the item itself.
+- A block with a structural error stays a code block.
+- Print budgets (character counts, accent count) are not checked, so a figure that renders here can still be rejected by report-design. Item counts: 2–7 steps, 3–8 milestones, 2–4 options with 2–6 criteria, 2–12 bar rows with up to 3 series.
+- Not supported: other variants, `svgchart`, `group=`, `fill=`, `scale=`, `wrap=`. `label=`, `shadow=`, `direction:`, `center:` are ignored.
 
 ## Fluid reading tokens
 
